@@ -1,0 +1,1349 @@
+
+html_content = '''<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaffe's OLYMPO — El Sabor del Café Peruano</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --rosa: #E8B4B8;
+            --rosa-medio: #D4A5A5;
+            --rosa-oscuro: #B76E79;
+            --rosa-deep: #9B5B65;
+            --dorado: #C9A96E;
+            --dorado-claro: #E8D5B7;
+            --crema: #FAF7F2;
+            --blanco: #FFFFFF;
+            --negro: #1C1C1C;
+            --gris: #8A8A8A;
+            --gris-claro: #F5F0EB;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--crema);
+            color: var(--negro);
+            overflow-x: hidden;
+            font-weight: 300;
+        }
+
+        .font-elegant {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* ===== NAVBAR ELEGANTE ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.5s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(250, 247, 242, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 30px rgba(0,0,0,0.05);
+            padding: 1rem 4rem;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 500;
+            color: var(--blanco);
+            text-decoration: none;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            font-style: italic;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-transform: none;
+        }
+
+        .navbar.scrolled .logo { color: var(--negro); }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .navbar.scrolled .nav-links a { color: var(--negro); }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 1px;
+            background: var(--dorado);
+            transition: width 0.4s ease;
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--dorado); }
+
+        /* ===== HERO CON 1 MÓVIL ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--rosa-deep) 0%, var(--rosa-oscuro) 40%, var(--rosa-medio) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -15%;
+            width: 700px;
+            height: 700px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50%;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 6rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text { color: var(--blanco); }
+
+        .hero-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--dorado-claro);
+            margin-bottom: 2rem;
+            display: block;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            font-weight: 300;
+            line-height: 1.05;
+            margin-bottom: 2rem;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            font-weight: 400;
+            color: var(--dorado-claro);
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 3rem;
+            line-height: 2;
+            max-width: 480px;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: transparent;
+            color: var(--blanco);
+            border: 1px solid rgba(255,255,255,0.4);
+            padding: 1rem 2.5rem;
+            border-radius: 0;
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: all 0.4s;
+        }
+
+        .hero-cta:hover {
+            background: var(--blanco);
+            color: var(--rosa-deep);
+            border-color: var(--blanco);
+        }
+
+        .hero-cta i {
+            font-size: 0.7rem;
+            transition: transform 0.3s;
+        }
+
+        .hero-cta:hover i { transform: translateX(5px); }
+
+        /* ===== 1 SOLO MÓVIL ELEGANTE ===== */
+        .phone-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .phone-wrapper {
+            position: relative;
+            animation: gentleFloat 8s ease-in-out infinite;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-15px) rotate(-1deg); }
+        }
+
+        .phone-device {
+            width: 300px;
+            height: 600px;
+            background: #1a1a1a;
+            border-radius: 45px;
+            padding: 12px;
+            box-shadow: 
+                0 60px 120px rgba(0,0,0,0.3),
+                0 30px 60px rgba(0,0,0,0.2),
+                inset 0 0 0 1px rgba(255,255,255,0.1);
+            position: relative;
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 110px;
+            height: 28px;
+            background: #1a1a1a;
+            border-radius: 0 0 18px 18px;
+            z-index: 10;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #FFF8F5 0%, #FFF0EB 100%);
+            border-radius: 35px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .app-header {
+            background: linear-gradient(135deg, var(--rosa-oscuro), var(--rosa-deep));
+            padding: 2.5rem 1.5rem 1.2rem;
+            color: var(--blanco);
+        }
+
+        .app-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .app-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+        }
+
+        .app-logo span {
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        .app-menu-icon {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .app-location {
+            font-size: 0.7rem;
+            opacity: 0.85;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .app-promo-card {
+            background: linear-gradient(135deg, var(--rosa-deep), var(--rosa-oscuro));
+            margin: 0.8rem;
+            border-radius: 20px;
+            padding: 1.2rem;
+            color: var(--blanco);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-promo-card::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .app-promo-tag {
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: var(--dorado);
+            color: var(--blanco);
+            padding: 0.25rem 0.7rem;
+            border-radius: 10px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .app-promo-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .app-categories {
+            display: flex;
+            gap: 0.6rem;
+            padding: 0.6rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .app-categories::-webkit-scrollbar { display: none; }
+
+        .app-cat {
+            min-width: 55px;
+            text-align: center;
+        }
+
+        .app-cat-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #FFF0EB, #FFE4DC);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin: 0 auto 0.3rem;
+        }
+
+        .app-cat-name {
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: var(--negro);
+            letter-spacing: 0.5px;
+        }
+
+        .app-product-list {
+            padding: 0 0.8rem;
+        }
+
+        .app-prod-item {
+            background: var(--blanco);
+            border-radius: 16px;
+            padding: 0.9rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+
+        .app-prod-img {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #FFE4DC, #FFD5CC);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .app-prod-info { flex: 1; }
+
+        .app-prod-info h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--negro);
+            margin-bottom: 0.15rem;
+        }
+
+        .app-prod-info p {
+            font-size: 0.6rem;
+            color: var(--gris);
+            margin-bottom: 0.2rem;
+        }
+
+        .app-prod-price {
+            font-weight: 700;
+            color: var(--rosa-oscuro);
+            font-size: 0.8rem;
+        }
+
+        .app-add-btn {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--rosa-oscuro), var(--rosa-deep));
+            border: none;
+            border-radius: 10px;
+            color: var(--blanco);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .phone-reflection {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.08) 45%, transparent 55%);
+            border-radius: 35px;
+            pointer-events: none;
+        }
+
+        .phone-shadow {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 20px;
+            background: rgba(0,0,0,0.15);
+            border-radius: 50%;
+            filter: blur(20px);
+            animation: shadowPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes shadowPulse {
+            0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.3; }
+            50% { transform: translateX(-50%) scale(0.8); opacity: 0.15; }
+        }
+
+        /* ===== SECCIÓN DESCUBRE ===== */
+        .discover {
+            padding: 8rem 4rem;
+            background: var(--crema);
+        }
+
+        .discover-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .discover-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--rosa-oscuro);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .discover h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            color: var(--negro);
+        }
+
+        .discover h2 em {
+            font-style: italic;
+            font-weight: 400;
+            color: var(--rosa-oscuro);
+        }
+
+        .discover > p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: var(--gris);
+            line-height: 2;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--gris-claro), var(--crema));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.5rem;
+            color: var(--rosa-oscuro);
+            border: 1px solid rgba(183, 110, 121, 0.2);
+        }
+
+        .feature-item h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-item p {
+            font-size: 0.9rem;
+            color: var(--gris);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* ===== MENÚ ELEGANTE ===== */
+        .menu-section {
+            padding: 8rem 4rem;
+            background: linear-gradient(180deg, var(--blanco) 0%, var(--crema) 100%);
+        }
+
+        .menu-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 5rem;
+        }
+
+        .menu-header .section-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--rosa-oscuro);
+            margin-bottom: 1rem;
+        }
+
+        .menu-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        .menu-header h2 em {
+            font-style: italic;
+            font-weight: 400;
+            color: var(--rosa-oscuro);
+        }
+
+        .menu-header p {
+            font-size: 1rem;
+            color: var(--gris);
+            font-weight: 300;
+            line-height: 1.9;
+        }
+
+        .menu-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: var(--blanco);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.04);
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+        }
+
+        .menu-img {
+            height: 200px;
+            background: linear-gradient(135deg, var(--rosa-medio), var(--rosa));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            position: relative;
+        }
+
+        .menu-img::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.05));
+        }
+
+        .menu-info {
+            padding: 1.8rem;
+        }
+
+        .menu-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-info p {
+            font-size: 0.85rem;
+            color: var(--gris);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        .menu-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--rosa-oscuro);
+        }
+
+        /* ===== OPINIONES ELEGANTES ===== */
+        .reviews {
+            padding: 8rem 4rem;
+            background: var(--negro);
+            color: var(--blanco);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reviews::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .reviews-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .reviews-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .reviews-header .section-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--rosa);
+            margin-bottom: 1rem;
+        }
+
+        .reviews-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+        }
+
+        .reviews-header h2 em {
+            font-style: italic;
+            color: var(--rosa);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s;
+        }
+
+        .review-card:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(255,255,255,0.15);
+            transform: translateY(-5px);
+        }
+
+        .review-stars {
+            color: var(--dorado);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .review-card p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            line-height: 1.7;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .review-avatar {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--rosa-oscuro), var(--rosa-deep));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .review-author-info h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .review-author-info span {
+            font-size: 0.75rem;
+            opacity: 0.5;
+            font-weight: 300;
+        }
+
+        /* ===== UBICACIÓN ELEGANTE ===== */
+        .location {
+            padding: 8rem 4rem;
+            background: var(--crema);
+        }
+
+        .location-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .location-info h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .location-info h2 em {
+            font-style: italic;
+            color: var(--rosa-oscuro);
+        }
+
+        .location-info > p {
+            font-size: 1rem;
+            color: var(--gris);
+            line-height: 2;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .location-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .location-detail i {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gris-claro), var(--crema));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--rosa-oscuro);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            border: 1px solid rgba(183, 110, 121, 0.15);
+        }
+
+        .location-detail h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .location-detail p {
+            font-size: 0.9rem;
+            color: var(--gris);
+            font-weight: 300;
+        }
+
+        .location-map {
+            background: var(--blanco);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+            height: 450px;
+            position: relative;
+        }
+
+        .location-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .map-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem;
+            background: linear-gradient(transparent, rgba(255,255,255,0.95));
+        }
+
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: linear-gradient(135deg, var(--rosa-oscuro), var(--rosa-deep));
+            color: var(--blanco);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        /* ===== FOOTER ELEGANTE ===== */
+        footer {
+            background: var(--negro);
+            color: var(--blanco);
+            padding: 5rem 4rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .footer-brand h3 span {
+            font-style: italic;
+            font-weight: 300;
+            text-transform: none;
+            letter-spacing: 1px;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            opacity: 0.5;
+            line-height: 1.8;
+            max-width: 300px;
+            font-weight: 300;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 4rem;
+        }
+
+        .footer-col h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--rosa);
+        }
+
+        .footer-col a {
+            display: block;
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            margin-bottom: 0.8rem;
+            font-size: 0.85rem;
+            font-weight: 300;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover { color: var(--rosa); }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            font-size: 0.8rem;
+            opacity: 0.4;
+            font-weight: 300;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-links a {
+            color: rgba(255,255,255,0.5);
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover { color: var(--rosa); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-container { grid-template-columns: 1fr; gap: 4rem; text-align: center; }
+            .hero-text { order: 2; }
+            .phone-section { order: 1; }
+            .hero-desc { margin: 0 auto 2rem; }
+            .hero-buttons { justify-content: center; }
+            .features-grid { grid-template-columns: 1fr; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .reviews-grid { grid-template-columns: 1fr; }
+            .location-container { grid-template-columns: 1fr; }
+            .footer-container { flex-direction: column; gap: 3rem; }
+            .footer-links { gap: 2rem; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 1rem 1.5rem; }
+            .nav-links { display: none; }
+            .hero { padding: 6rem 1.5rem 3rem; }
+            .hero h1 { font-size: 3rem; }
+            .phone-device { width: 260px; height: 520px; }
+            .discover, .menu-section, .reviews, .location { padding: 4rem 1.5rem; }
+            .discover h2, .menu-header h2, .reviews-header h2, .location-info h2 { font-size: 2.2rem; }
+        }
+
+        /* Animaciones */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">Kaffe's <span>Olympo</span></a>
+        <ul class="nav-links">
+            <li><a href="#descubre">Descubre</a></li>
+            <li><a href="#menu">Menú</a></li>
+            <li><a href="#opiniones">Opiniones</a></li>
+            <li><a href="#ubicacion">Ubicación</a></li>
+        </ul>
+        <a href="#" class="nav-cta" style="background:transparent; border:1px solid rgba(255,255,255,0.4); padding:0.6rem 1.5rem; font-size:0.75rem;">Descargar App</a>
+    </nav>
+
+    <!-- Hero con 1 Móvil -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <span class="hero-label">Descubre la mejor cafetería del mundo</span>
+                <h1>El arte del café <em>peruano</em></h1>
+                <p class="hero-desc">
+                    Desde las alturas de la sierra hasta tu mano. Kaffe's OLYMPO 
+                    redefine la experiencia del café con pasión, elegancia y tradición.
+                </p>
+                <a href="#descubre" class="hero-cta">
+                    Explorar <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="phone-section">
+                <div class="phone-wrapper">
+                    <div class="phone-device">
+                        <div class="phone-notch"></div>
+                        <div class="phone-screen">
+                            <div class="app-header">
+                                <div class="app-header-top">
+                                    <div class="app-logo">Kaffe's <span>Olympo</span></div>
+                                    <div class="app-menu-icon"><i class="fas fa-bars"></i></div>
+                                </div>
+                                <div class="app-location"><i class="fas fa-map-marker-alt"></i> 12260, Perú</div>
+                            </div>
+                            <div class="app-promo-card">
+                                <span class="app-promo-tag">Nuevo</span>
+                                <div class="app-promo-title">Menú Olympeano<br>4YOU</div>
+                            </div>
+                            <div class="app-categories">
+                                <div class="app-cat"><div class="app-cat-icon">☕</div><div class="app-cat-name">Cafés</div></div>
+                                <div class="app-cat"><div class="app-cat-icon">🥐</div><div class="app-cat-name">Panes</div></div>
+                                <div class="app-cat"><div class="app-cat-icon">🍰</div><div class="app-cat-name">Postres</div></div>
+                                <div class="app-cat"><div class="app-cat-icon">🥤</div><div class="app-cat-name">Frappés</div></div>
+                            </div>
+                            <div class="app-product-list">
+                                <div class="app-prod-item">
+                                    <div class="app-prod-img">☕</div>
+                                    <div class="app-prod-info">
+                                        <h4>Espresso Olympeano</h4>
+                                        <p>Granos selectos de la sierra</p>
+                                        <div class="app-prod-price">S/ 8.90</div>
+                                    </div>
+                                    <button class="app-add-btn">+</button>
+                                </div>
+                                <div class="app-prod-item">
+                                    <div class="app-prod-img">🧁</div>
+                                    <div class="app-prod-info">
+                                        <h4>Capuccino Andino</h4>
+                                        <p>Con toque de pisco y canela</p>
+                                        <div class="app-prod-price">S/ 12.00</div>
+                                    </div>
+                                    <button class="app-add-btn">+</button>
+                                </div>
+                                <div class="app-prod-item">
+                                    <div class="app-prod-img">🍰</div>
+                                    <div class="app-prod-info">
+                                        <h4>Torta de Café</h4>
+                                        <p>Crema de mocha artesanal</p>
+                                        <div class="app-prod-price">S/ 15.00</div>
+                                    </div>
+                                    <button class="app-add-btn">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="phone-reflection"></div>
+                    </div>
+                    <div class="phone-shadow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Descubre -->
+    <section class="discover" id="descubre">
+        <div class="discover-container reveal">
+            <div class="discover-label">Una experiencia sin igual</div>
+            <h2>La esencia del café <em>peruano</em></h2>
+            <p>
+                En Kaffe's OLYMPO, cada taza cuenta una historia. Historia de montañas, 
+                de manos cuidadosas, de tradición milenaria. Te invitamos a ser parte de ella.
+            </p>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🌱</div>
+                    <h3>100% Peruano</h3>
+                    <p>Granos cultivados en las alturas de la sierra peruana, seleccionados a mano.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Ordena Rápido</h3>
+                    <p>Con nuestra app, pide y paga en segundos. Recoge sin esperas.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💎</div>
+                    <h3>Calidad Premium</h3>
+                    <p>Cada bebida es una obra de arte, preparada por baristas expertos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menú -->
+    <section class="menu-section" id="menu">
+        <div class="menu-header reveal">
+            <div class="section-label">Nuestra selección</div>
+            <h2>Menú <em>exquisito</em></h2>
+            <p>Descubre los sabores que han conquistado a miles de peruanos</p>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-item reveal">
+                <div class="menu-img">☕</div>
+                <div class="menu-info">
+                    <h3>Espresso Olympeano</h3>
+                    <p>Intenso y aromático, preparado con granos selectos de la sierra peruana. Notas a chocolate y cítricos.</p>
+                    <div class="menu-price">S/ 8.90</div>
+                </div>
+            </div>
+            <div class="menu-item reveal">
+                <div class="menu-img" style="background: linear-gradient(135deg, var(--rosa), var(--rosa-claro));">🥐</div>
+                <div class="menu-info">
+                    <h3>Croissant Artesanal</h3>
+                    <p>Horneado fresco todos los días con mantequilla de calidad premium y relleno de dulce de leche.</p>
+                    <div class="menu-price">S/ 7.50</div>
+                </div>
+            </div>
+            <div class="menu-item reveal">
+                <div class="menu-img" style="background: linear-gradient(135deg, var(--rosa-oscuro), var(--rosa));">🧁</div>
+                <div class="menu-info">
+                    <h3>Capuccino Andino</h3>
+                    <p>Espresso con leche vaporizada, canela y un toque de pisco. La especialidad de la casa.</p>
+                    <div class="menu-price">S/ 12.00</div>
+                </div>
+            </div>
+            <div class="menu-item reveal">
+                <div class="menu-img" style="background: linear-gradient(135deg, var(--rosa-deep), var(--rosa-oscuro));">🍰</div>
+                <div class="menu-info">
+                    <h3>Torta de Café</h3>
+                    <p>Elaborada con nuestro café molido, capas de bizcocho esponjoso y crema de mocha.</p>
+                    <div class="menu-price">S/ 15.00</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Opiniones -->
+    <section class="reviews" id="opiniones">
+        <div class="reviews-container">
+            <div class="reviews-header reveal">
+                <div class="section-label">Testimonios</div>
+                <h2>Opiniones que <em>enamoran</em></h2>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card reveal">
+                    <div class="review-stars">★★★★★</div>
+                    <p>"El mejor café de Perú. El ambiente es acogedor y el Capuccino Andino es una experiencia única. ¡Volveré pronto!"</p>
+                    <div class="review-author">
+                        <div class="review-avatar">MR</div>
+                        <div class="review-author-info">
+                            <h4>María R.</h4>
+                            <span>Lima, Perú</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card reveal">
+                    <div class="review-stars">★★★★★</div>
+                    <p>"Se nota que usan granos peruanos de primera. El espresso tiene un cuerpo perfecto. Mi lugar favorito para trabajar."</p>
+                    <div class="review-author">
+                        <div class="review-avatar">JL</div>
+                        <div class="review-author-info">
+                            <h4>Jorge L.</h4>
+                            <span>Arequipa, Perú</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card reveal">
+                    <div class="review-stars">★★★★★</div>
+                    <p>"La torta de café es espectacular. Buena relación calidad-precio y el lugar está muy bien decorado. Ideal para reuniones."</p>
+                    <div class="review-author">
+                        <div class="review-avatar">AP</div>
+                        <div class="review-author-info">
+                            <h4>Ana P.</h4>
+                            <span>Cusco, Perú</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicación -->
+    <section class="location" id="ubicacion">
+        <div class="location-container">
+            <div class="location-info reveal">
+                <h2>Encuéntranos en <em>Perú</em></h2>
+                <p>
+                    Visítanos en nuestra ubicación principal. Estamos listos para servirte 
+                    el mejor café de la región con la calidad que solo Kaffe's OLYMPO puede ofrecer.
+                </p>
+                <div class="location-detail">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Dirección</h4>
+                        <p>12260, Perú</p>
+                    </div>
+                </div>
+                <div class="location-detail">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h4>Horario</h4>
+                        <p>Lunes a Domingo: 7:00 AM - 10:00 PM</p>
+                    </div>
+                </div>
+                <div class="location-detail">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h4>Teléfono</h4>
+                        <p>+51 987 654 321</p>
+                    </div>
+                </div>
+                <div class="location-detail">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>Email</h4>
+                        <p>hola@kaffesolympo.pe</p>
+                    </div>
+                </div>
+            </div>
+            <div class="location-map reveal">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.0!2d-77.0!3d-12.0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDAwJzAwLjAiUyA3N8KwMDAnMDAuMCJX!5e0!3m2!1ses!2spe!4v1600000000000!5m2!1ses!2spe" allowfullscreen="" loading="lazy"></iframe>
+                <div class="map-overlay">
+                    <a href="https://www.google.com/maps/search/Kaffe's+OLYMPO+Perú" target="_blank" class="map-btn">
+                        <i class="fas fa-location-arrow"></i> Ver en Google Maps
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>Kaffe's <span>Olympo</span></h3>
+                <p>El sabor del café peruano en su máxima expresión. Tradición, calidad y pasión en cada taza.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>Explorar</h4>
+                    <a href="#descubre">Descubre</a>
+                    <a href="#menu">Menú</a>
+                    <a href="#opiniones">Opiniones</a>
+                    <a href="#ubicacion">Ubicación</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Términos</a>
+                    <a href="#">Privacidad</a>
+                    <a href="#">Cookies</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <a href="#">12260, Perú</a>
+                    <a href="#">+51 987 654 321</a>
+                    <a href="#">hola@kaffesolympo.pe</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Kaffe's OLYMPO — Todos los derechos reservados</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Reveal animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>'''
+
+with open('/mnt/agents/output/kaffes_olympo_elegante.html', 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+print("✅ Archivo guardado exitosamente")
+print(f"📊 Tamaño: {len(html_content)} caracteres")
